@@ -1,5 +1,7 @@
 # A Unary Probabilistic Language with No Finite Syntactic Presentation
 
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129027.svg)](https://doi.org/10.5281/zenodo.25129027)
+
 **Yuanhongde Wang** · [Four-page note](paper/main.pdf) · [TeX](paper/main.tex) · [Main Lean theorem](lean/LawAnswer.lean) · [Result summary](RESULT.json)
 
 **Answer: no.** A probabilistic finite automaton with three states computes
