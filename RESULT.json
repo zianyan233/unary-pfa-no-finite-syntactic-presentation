@@ -1,0 +1,49 @@
+{
+  "status": "SOLVED",
+  "headline": "Negative answer: a three-state PFA computes L(a^k) = (2^(-k) + 4^(-k))/2, but its syntactic convex monoid is not finitely presentable.",
+  "source": {
+    "report": "Dagstuhl 25141, Categories for Automata and Language Theory",
+    "section": "3.17, Algebraic Recognition of Probabilistic Languages, p. 189",
+    "speaker": "Stefan Milius",
+    "report_doi": "10.4230/DagRep.15.3.177",
+    "primary_doi": "10.4230/LIPIcs.ICALP.2025.165",
+    "question": "ICALP 2025 paper 165, §3.5, p. 165:9, after Example 3.24"
+  },
+  "scope": "The full equational variety of convex monoids, including noncancellative test objects. Arbitrary finite generating sets and finite relations with real weights. Unary finite-support probability laws under independent convolution.",
+  "theorems": {
+    "PFAExample.computes": "The explicit three-state automaton computes the target language.",
+    "PFAExample.projection_syntactic": "The two-moment image of finite laws is a syntactic convex monoid with factorization on all laws.",
+    "PFAExample.finite_escape": "Every finite list of true unary equations passes in all sufficiently large flat cyclic tests, each of which misses a true equation.",
+    "PFAExample.transfer": "Any finite presentation can be tested on the single distinguished generator by adding a return equation.",
+    "PFAExample.answer": "The exhibited PFA has a syntactic convex monoid and every syntactic convex monoid of its language fails to be finitely presentable."
+  },
+  "lean_files": [
+    "lean/ConvexTerms.lean",
+    "lean/Reactive.lean",
+    "lean/Flat.lean",
+    "lean/Moments.lean",
+    "lean/Approx.lean",
+    "lean/Variance.lean",
+    "lean/Crossing.lean",
+    "lean/Universal.lean",
+    "lean/Hull.lean",
+    "lean/Obstruction.lean",
+    "lean/FiniteLaws.lean",
+    "lean/LawMonoid.lean",
+    "lean/LawAnswer.lean"
+  ],
+  "verify_cmd": "bash verification/python.sh && (cd lean && lake build) && bash verification/lean.sh",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_reports": 36,
+  "lean_log": "verification/lean-output.txt",
+  "python_log": "verification/python-output.txt",
+  "paper": "paper/main.pdf",
+  "disclosure": "Substantial AI assistance. No claim of peer review or priority.",
+  "verification": "Strict fresh replay and independent internal replay passed. All 36 reports contain standard Lean axioms only. The primary definition and manuscript were reviewed independently; this is not external peer review."
+}

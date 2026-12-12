@@ -1,0 +1,6 @@
+Pure Python with exact rational arithmetic; assertions enabled.
+PFA: exact forward state propagation through length 520.
+Flat cyclic tests: all elements for moduli 2..7; five initial weights.
+Fifteen equal draws from lengths 0..4: 3876 multisets, 3869 moment pairs.
+First crossing n=2: weights 1/15, 7/15, distinct residues 0, 1.
+PASS: 511 exact crossing identities and failures, moduli 2..512.

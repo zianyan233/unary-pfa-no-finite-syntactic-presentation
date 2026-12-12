@@ -1,0 +1,158 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=29mm,right=29mm,headheight=13pt,headsep=8mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{133F5B}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={A Unary Probabilistic Language with No Finite Syntactic Presentation},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.09}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Syn}{\operatorname{Syn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Dist}{\mathcal D}
+\newcommand{\mix}[1]{\mathbin{+_{#1}}}
+\newcommand{\sct}[2]{\par\vspace{4pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\qend}{\hfill\(\square\)}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Finite presentation of syntactic convex monoids}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Probabilistic automata\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11pt}{13.8pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries RESEARCH NOTE \enspace / \enspace VERSION 1.0.0 \hfill 12 December 2026}\par
+\vspace{5pt}
+{\huge\color{ink}\bfseries A Unary Probabilistic Language with\\[4pt]No Finite Syntactic Presentation}\par
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small ORCID 0009-0002-0915-1481}\par
+\vspace{4pt}{\color{accent}\hrule}\vspace{7pt}
+\lead{Abstract.} A three-state probabilistic automaton computes a unary language whose syntactic convex monoid is not finitely presentable. The syntactic image consists of pairs of moments of a random variable taking values \(2^{-k}\). These moments detect whether its distribution is a point mass. This permits finite cyclic test monoids to satisfy any prescribed finite number of true equations, while a crossing of two chords of the moment curve supplies a further equation that fails. The obstruction applies to arbitrary finite generators and arbitrary real mixture weights.
+
+\sct{1}{The question and the example}
+
+Lenke, Milius, Urbat and Wißmann [1, p.~165:9] ask whether every language computed by a probabilistic finite automaton (PFA) has a finitely presentable syntactic convex monoid. Milius also poses the question in [2, §3.17]. We give a negative answer.
+
+\lead{Theorem.} On the alphabet \(\{a\}\), let
+\[
+             L(a^k)=\frac{2^{-k}+4^{-k}}{2}\qquad(k\in\N).
+ \tag{1}
+\]
+A rational three-state PFA computes \(L\), but \(\Syn(L)\) has no finite presentation in the variety of convex monoids.
+
+\lead{Automaton.} In the convention of [1, Definition 3.1], use initial distribution \(\pi\), row-stochastic transition matrix \(T\) for the single letter and output column \(o\) as follows:
+\[
+   \pi=(1/2,1/2,0),\qquad T=
+   \begin{pmatrix}1/2&0&1/2\\0&1/4&3/4\\0&0&1\end{pmatrix},
+   \qquad o=\begin{pmatrix}1\\1\\0\end{pmatrix}.
+\]
+The two accepting states retain respectively half and a quarter of their mass at each step. The remaining mass goes to the rejecting sink. Thus \(\pi T^ko=L(a^k)\), including at \(k=0\).
+
+\lead{Why non-polyhedrality is not enough.} A convex monoid whose convex carrier is finitely generated is finitely presentable [1, Theorem 3.19]. The converse fails: the syntactic convex monoid of \(a^k\mapsto1-2^{-k}\) is not finitely generated as a convex set but has a one-relation presentation [1, Example 3.24]. We must obstruct the relations themselves.
+
+\newpage
+\sct{2}{The moment model}
+
+Write \(x\mix p y\) for a binary convex combination with weight \(p\in[0,1]\) on \(x\). A convex monoid has the monoid operations and the abstract convex-set operations, with multiplication affine separately in each variable. We use precisely the variety in [1, §3.4]: the convex laws are idempotence, the endpoint \(x\mix0 y=y\), symmetry under exchanging the arguments and replacing \(p\) by \(1-p\), and
+\[
+ x\mix p(y\mix q z)=(x\mix s y)\mix r z,\qquad
+ r=p+(1-p)q,\quad rs=p.
+ \tag{2}
+\]
+When \(r=0\) both sides are \(z\) regardless of \(s\). The variety does not impose cancellation. A morphism preserves multiplication, unit and all mixtures.
+
+Identify words with lengths. The free convex monoid on \(a\) is the set \(\Dist\N\) of finitely supported probability distributions, with convolution for multiplication and point mass at zero for the unit [1, Example 3.14]. A term built from the letter, unit, multiplication and mixtures thus denotes a distribution. Every distribution has such a term: use powers for point masses, then split off a point of positive mass and renormalize the remaining weights, stopping at a singleton.
+
+For \(k\in\N\) and \(\mu\in\Dist\N\), define
+\[
+ P_k=(2^{-k},4^{-k}),\qquad
+ H(\mu)=\sum_k\mu(k)P_k=(u,v),\qquad
+ S=\operatorname{conv}\{P_k:k\ge0\}.
+ \tag{3}
+\]
+Here the convex hull uses only finite combinations. Equip \(S\) with ordinary mixtures and coordinatewise multiplication. Since \(P_iP_j=P_{i+j}\), the map \(H\) is a surjective convex monoid morphism. It recognizes (1) via the affine output \((u,v)\mapsto(u+v)/2\).
+
+\lead{Lemma 1.} \(S\), with the generator \(P_1\), is a syntactic convex monoid for \(L\).
+
+\lead{Proof.} With words of lengths \(i,j\) on the two sides and \(h=i+j\), the expected output is
+\[
+            \sum_k\mu(k)L(a^{i+k+j})
+                   =\frac{2^{-h}u+4^{-h}v}{2}.
+ \tag{4}
+\]
+The values at \(h=0,1\) recover \(u,v\): writing the two readings as \(c_0,c_1\), one has \(u=8c_1-2c_0\) and \(v=4c_0-8c_1\). Thus equality of profiles is exactly syntactic equivalence [1, (3.6)].
+
+Indeed, suppose \(J:\Dist\N\twoheadrightarrow M\) is any surjective recognizer with affine output \(f\). Its value \(f(J(\delta_i)J(\mu)J(\delta_j))\) is (4), by affineness and recognition on words. Equality under \(J\) implies equality under \(H\), so \(J(\mu)\mapsto H(\mu)\) is well-defined. Surjectivity makes it a morphism and the unique factorization of \(H\) through \(J\), as required in [1, Definition 3.20]. \qend
+
+\newpage
+\sct{3}{Finite cyclic test monoids}
+
+For \(n\ge2\), let \(C_n\) consist of the additive group \(\mathbb Z/n\mathbb Z\) and a new point \(\top\). The monoid operation is group addition with \(\top\) absorbing. The monoid unit is \(\bar0\); interpret the generator by \(\bar1\). Use the prescribed endpoints for mixtures and set
+\[
+ x\mix p y=
+ \begin{cases}x&x=y,\\ \top&x\ne y,\end{cases}
+ \qquad 0<p<1.
+ \tag{5}
+\]
+This is not cancellative as a convex set. That is intentional: the syntactic monoid is cancellative [1, Theorem 3.22], but a presentation in the stated variety must have its universal property also for noncancellative targets.
+
+\lead{Lemma 2.} \(C_n\) is a convex monoid. The value of a distribution \(\mu\) in \(C_n\) is \(\bar i\) if all of \(\supp(\mu)\) is congruent to \(i\) modulo \(n\), and \(\top\) otherwise.
+
+\lead{Proof.} A binary mixture is a residue precisely when every argument of positive weight equals that residue. This gives (2), since the weights of \(x,y,z\) on both sides are \(p,(1-p)q,(1-p)(1-q)\), including zero weights. The remaining convex laws follow from (5). Translation by a residue is a permutation fixing \(\top\), so it preserves (5); translation by \(\top\) is constant and also affine. This verifies both distributive laws. A word of length \(i\) has value \(\bar i\); the rule for distributions follows by induction over finite convex combinations. \qend
+
+\lead{Lemma 3.} Every finite list of unary equations true at \(P_1\) in \(S\) holds at \(\bar1\) in \(C_n\) for all sufficiently large \(n\).
+
+\lead{Proof.} The profile in (3) satisfies
+\[
+              v-u^2=\sum_k\mu(k)(2^{-k}-u)^2.
+ \tag{6}
+\]
+The right side vanishes exactly when the support is a singleton: every summand is nonnegative and \(k\mapsto2^{-k}\) is injective. Hence, when two profiles agree, the two distributions are the same point mass or both have at least two support points.
+
+Take \(n\ge2\) larger than every supported length on either side of every listed equation. Then the residues of distinct supported lengths are distinct. In the first case both sides evaluate to the same residue. In the second case both evaluate to \(\top\), proving the claim. \qend
+
+\lead{Caution.} The test depends on the finite list. We have not constructed a morphism \(S\to C_n\) sending \(P_1\) to \(\bar1\). In fact, the next equation is precisely what obstructs such a morphism.
+
+\newpage
+\sct{4}{A missing equation for every test}
+
+Fix \(n\ge2\), set \(q=2^{-n}\), and take
+\[
+ \alpha=\frac{q(1-2q)}{2(1-q^2)},\qquad
+ \beta=\frac{q(2-q)}{1-q^2}.
+\]
+Both weights lie strictly between zero and one since \(0<q\le1/4\). The chords from \(P_0\) to \(P_n\) and from \(P_1\) to \(P_{n+1}\) intersect:
+\[
+ P_0\mix{\alpha}P_n
+   =\left(\frac{3q}{2(1+q)},\frac q2\right)
+   =P_1\mix{\beta}P_{n+1}.
+ \tag{7}
+\]
+Substitution verifies both coordinates. But the equation
+\(1\mix{\alpha}a^n=a\mix{\beta}a^{n+1}\) evaluates to \(\bar0=\bar1\) in \(C_n\), which is false. For instance \(n=2\) gives weights \(1/15,7/15\). Lemma 3 and (7) rule out any finite presentation on the named generator.
+
+\lead{Arbitrary generators.} Suppose instead that \(S\) has a finite presentation on a finite set \(G\) with defining relations \(R\), in the sense of [1, p.~165:8]. For each \(g\in G\), choose a unary term \(t_g(a)\) denoting its given value in \(S\). Choose a term \(w(G)\) denoting \(P_1\). Replace \(g\) everywhere in \(R\) by \(t_g(a)\) and adjoin the equation
+\[
+                         w((t_g(a))_{g\in G})=a.
+ \tag{8}
+\]
+All these unary equations are true in \(S\). Apply Lemma 3 and interpret \(g\) by \(t_g(\bar1)\) in the resulting \(C_n\). This assignment satisfies \(R\), so the presentation supplies a morphism \(S\to C_n\) with those generator images. Equation (8) forces it to send \(P_1\) to \(\bar1\); it would therefore preserve (7), a contradiction. This proves the theorem. \qend
+
+\lead{Verification.} The Lean 4.33.1 development represents finite laws by their expectation functionals on normalized weighted lists and proves equivalence with term evaluation. It verifies the universal property on all laws, the singleton test, eventual agreement, the crossing and the arbitrary-generator argument. The main theorem is \texttt{PFAExample.answer}. A separate Python check uses exact rational arithmetic.
+
+{\small
+\lead{References.} [1] F. Lenke, S. Milius, H. Urbat and T. Wißmann. Algebraic Language Theory with Effects. \emph{ICALP 2025}, LIPIcs 334, 165:1–165:20. \href{https://doi.org/10.4230/LIPIcs.ICALP.2025.165}{doi:10.4230/LIPIcs.ICALP.2025.165}.\par
+[2] A. Blumensath et al., eds. \emph{Categories for Automata and Language Theory}. Dagstuhl Reports 15(3), 177–200 (2025). S. Milius, §3.17, p.~189. \href{https://doi.org/10.4230/DagRep.15.3.177}{doi:10.4230/DagRep.15.3.177}.\par
+\lead{Disclosure.} The proof, formalization, code and exposition were developed with substantial AI assistance. Formal verification is not peer review or verification of priority.}
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "title": "A Unary Probabilistic Language with No Finite Syntactic Presentation",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-12",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "We answer the finite presentability question for syntactic convex monoids from ICALP 2025 and Dagstuhl 25141. A rational three-state probabilistic automaton recognizes a unary language whose syntactic convex monoid has no finite presentation. A two-moment representation and finite cyclic test monoids rule out finite presentations on every finite generating set, even permitting arbitrary real mixture weights. The claim concerns the full equational category and does not exclude a finitely presented nonsyntactic recognizer.",
+  "verification": "The proof is independently replayed in 13 Lean 4.33.1 modules, with 36 standard-only axiom checks and independent exact Python computations.",
+  "aiDisclosure": "AI tools assisted mathematical exploration, drafting, and formalization. This is a preprint, not an assertion of peer review."
+}

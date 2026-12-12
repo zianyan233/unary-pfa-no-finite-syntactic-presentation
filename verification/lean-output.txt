@@ -1,0 +1,52 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking ConvexTerms
+'PFAExample.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reactive
+'PFAExample.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.computes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Flat
+'PFAExample.Flat.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Moments
+'PFAExample.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.expect_mom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Approx
+'PFAExample.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Variance
+'PFAExample.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Crossing
+'PFAExample.strict_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Universal
+'PFAExample.word_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.expect_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Hull
+'PFAExample.Hull.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.Hull.recognizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.Hull.ctx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.Hull.syntactic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Obstruction
+'PFAExample.exact_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.finite_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.not_presentable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteLaws
+'PFAExample.Raw.distribution_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LawMonoid
+'PFAExample.Law.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.Law.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.Law.morph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.Law.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LawAnswer
+'PFAExample.syntactic_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.projection_syntactic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.law_not_presentable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFAExample.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 13 modules; 36 axiom reports; fresh local objects.
